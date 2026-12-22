@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#ece0fa" />
+<meta name="description" content="Safa Heeba — Head of AI. LLMs, Agentic AI, multi-agent systems and RAG." />
+<link rel="icon" href="data:," />
+<title>Safa Heeba — Head of AI | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#efe5fb; --bg2:#e0cff7; --card:rgba(248,241,255,.80); --ink:#22103d; --muted:#4c3a68;
+    --line:rgba(154,123,36,.40); --violet:#6d28d9; --violet2:#7c3aed; --lav:#dfcdf7;
+    --gold:#96690f; --gold2:#c9a227; --gold-bright:#e6c87a; --gold-deep:#7d5708;
+    --chip:#e7d8fa; --code:#2a1547; --code-ink:#f7f0df;
+    --shadow:0 24px 55px rgba(60,20,120,.26);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  ::selection{background:var(--gold-bright);color:#2a1547}
+  body{
+    margin:0; background:
+      radial-gradient(1000px 520px at 85% -10%, rgba(222,184,96,.44), transparent 60%),
+      radial-gradient(860px 560px at -10% 22%, rgba(147,104,240,.44), transparent 55%),
+      radial-gradient(760px 520px at 110% 68%, rgba(176,134,238,.40), transparent 55%),
+      linear-gradient(180deg,#f4ebfd 0%,#e7d7f9 52%,#f1e6d2 100%);
+    background-size:160% 160%,160% 160%,160% 160%,100% 100%;
+    animation:bgShift 22s ease-in-out infinite alternate;
+    color:var(--ink); font-family:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+    font-size:16.5px; line-height:1.7; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  @keyframes bgShift{
+    from{background-position:0% 0%,100% 0%,0% 100%,0 0}
+    to{background-position:55% 30%,45% 40%,60% 55%,0 0}
+  }
+  body::before{content:"";position:fixed;inset:10px;border:1px solid rgba(154,123,36,.40);border-radius:18px;pointer-events:none;z-index:1}
+  @media(max-width:560px){body::before{inset:6px;border-radius:14px}}
+  #progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;z-index:60;border-radius:0 3px 3px 0;background:linear-gradient(90deg,var(--violet),var(--gold2),var(--gold-bright));box-shadow:0 1px 8px rgba(201,162,39,.55)}
+  .ar{font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px 80px;position:relative;z-index:2}
+  @media(max-width:560px){.wrap{padding:0 18px 72px}}
+  a{color:var(--gold)}
+  button{font:inherit;cursor:pointer;min-height:40px}
+  .mono{font-family:"JetBrains Mono",monospace}
+  :focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+
+  /* repo bar */
+  .repobar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:26px 0 16px;border-bottom:1px solid var(--line)}
+  .path{font-family:"JetBrains Mono",monospace;font-size:.92rem;color:var(--muted)}
+  .path b{color:var(--ink)}
+  .path .slash{color:var(--gold);font-weight:600}
+  .branch{display:inline-flex;align-items:center;gap:7px;background:rgba(201,162,39,.20);border:1px solid rgba(154,123,36,.55);border-radius:999px;padding:5px 13px;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--gold-deep);font-weight:600}
+  .branch i{width:8px;height:8px;border-radius:50%;background:var(--gold2);display:inline-block;animation:dotPulse 2.2s ease-in-out infinite}
+  @keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.45)}50%{box-shadow:0 0 0 6px rgba(201,162,39,0)}}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.5fr .9fr;gap:44px;align-items:center;padding:64px 0 52px}
+  @media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px;gap:34px}}
+  .hero > div:first-child > *{animation:riseIn .85s var(--ease) both}
+  .hero > div:first-child > *:nth-child(2){animation-delay:.08s}
+  .hero > div:first-child > *:nth-child(3){animation-delay:.16s}
+  .hero > div:first-child > *:nth-child(4){animation-delay:.24s}
+  .hero > div:first-child > *:nth-child(5){animation-delay:.32s}
+  .hero > div:first-child > *:nth-child(6){animation-delay:.4s}
+  @keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin:0 0 16px}
+  .kicker::before{content:"";display:inline-block;width:38px;height:1px;background:linear-gradient(90deg,var(--gold2),transparent);vertical-align:middle;margin-inline-end:12px}
+  h1{font-family:"Playfair Display",serif;font-size:clamp(3.5rem,8.5vw,5.6rem);font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em;
+    background:linear-gradient(100deg,#1e0c38 15%,#5b21b6 38%,#a16207 55%,#1e0c38 78%);
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:riseIn .85s var(--ease) .08s both, shine 8s ease-in-out infinite alternate}
+  @keyframes shine{from{background-position:0% 50%}to{background-position:100% 50%}}
+  .role{font-size:clamp(1.2rem,3vw,1.5rem);font-weight:800;margin:24px 0 8px;color:var(--ink);letter-spacing:-.01em}
+  .role span{color:var(--violet)}
+  .tagline{color:var(--muted);font-size:1.06rem;max-width:34rem;margin:0 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(248,241,255,.68);color:var(--ink);font-weight:700;text-decoration:none;font-size:.95rem;transition:transform .2s var(--ease),border-color .2s ease,background .2s ease,box-shadow .2s ease}
+  .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);transition:transform .65s var(--ease);pointer-events:none}
+  .btn:hover{transform:translateY(-2px);border-color:rgba(154,123,36,.75);background:#fbf7ff;box-shadow:0 12px 26px rgba(76,29,149,.14)}
+  .btn:hover::after{transform:translateX(130%)}
+  .btn:active{transform:translateY(0)}
+  .btn.primary{background:linear-gradient(135deg,#f6e2a0,#e3c15c 55%,#c9a227);color:#2a1547;border-color:transparent;box-shadow:0 12px 28px rgba(201,162,39,.35)}
+  .btn.primary:hover{background:linear-gradient(135deg,#f9e9b8,#eccf74 55%,#d4af37)}
+  .btn svg{width:17px;height:17px;flex:none}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--muted);font-size:.92rem;font-weight:600}
+  .meta span{display:inline-flex;align-items:center;gap:7px}
+  .meta svg{width:15px;height:15px;color:var(--gold)}
+
+  .logo-card{background:radial-gradient(420px 300px at 50% 0%, rgba(230,200,122,.4), transparent 65%),linear-gradient(160deg,#faf3ff,#dfcbf8);border:1px solid rgba(154,123,36,.5);border-radius:26px;padding:38px 26px;text-align:center;box-shadow:var(--shadow),inset 0 0 0 6px rgba(255,255,255,.45),inset 0 0 0 7px rgba(154,123,36,.3);transition:transform .35s var(--ease);will-change:transform;animation:riseIn .9s var(--ease) .25s both}
+  .logo-card svg{width:min(220px,62vw);height:auto;animation:floaty 6s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .logo-card .ring-dash{transform-origin:120px 120px;animation:spinSlow 46s linear infinite}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .logo-card .nodes circle{transform-box:fill-box;transform-origin:center;animation:nodePulse 2.8s ease-in-out infinite}
+  .logo-card .nodes circle:nth-child(2){animation-delay:.45s}
+  .logo-card .nodes circle:nth-child(3){animation-delay:.9s}
+  .logo-card .nodes circle:nth-child(4){animation-delay:1.35s}
+  .logo-card .nodes circle:nth-child(5){animation-delay:1.8s}
+  .logo-card .nodes circle:nth-child(6){animation-delay:2.25s}
+  @keyframes nodePulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.45);opacity:1}}
+  .logo-card p{margin:18px 0 0;font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  .logo-card p b{color:var(--gold-deep)}
+
+  section{padding:44px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .sec-head h2{font-family:"Playfair Display",serif;font-size:2.35rem;font-weight:700;margin:0;letter-spacing:-.01em;color:var(--ink)}
+  .sec-head .mono{color:var(--gold);font-size:.85rem;font-weight:600}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(154,123,36,.65),transparent);min-width:40px}
+  .lead{color:var(--muted);max-width:46rem;margin:0 0 10px;font-size:1.04rem}
+  .lead b{color:var(--ink)}
+
+  /* scroll reveal (class added by JS only) */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* pinned */
+  .pins{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.pins{grid-template-columns:1fr}}
+  .pin{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(240,214,140,.38),rgba(255,255,255,0) 45%),var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 36px rgba(60,20,120,.17);backdrop-filter:blur(6px);transition:transform .25s var(--ease),border-color .25s ease,box-shadow .25s ease}
+  .pin::before,.card::before,.group::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(230,200,122,.32),transparent 65%);opacity:0;transition:opacity .35s ease;pointer-events:none}
+  .pin:hover::before,.card:hover::before,.group:hover::before{opacity:1}
+  .pin:hover{transform:translateY(-4px);border-color:rgba(154,123,36,.65);box-shadow:0 22px 44px rgba(60,20,120,.24)}
+  .pin .top{display:flex;align-items:center;gap:10px;position:relative}
+  .pin .top svg{width:18px;height:18px;color:var(--gold);flex:none;transition:transform .3s var(--ease)}
+  .pin:hover .top svg{transform:rotate(-8deg) scale(1.15)}
+  .pin h3{margin:0;font-family:"JetBrains Mono",monospace;font-size:1rem;color:var(--violet);font-weight:600;overflow-wrap:anywhere}
+  .pin .badge{margin-inline-start:auto;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);background:rgba(201,162,39,.16);border:1px solid rgba(154,123,36,.5);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .pin p{margin:0;color:var(--muted);font-size:.96rem;flex:1;position:relative}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;position:relative}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:.74rem;background:rgba(124,58,237,.18);border:1px solid rgba(109,40,217,.40);color:#4c1d95;border-radius:999px;padding:3px 10px;font-weight:600}
+  .tag i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-inline-end:6px;background:var(--gold2)}
+
+  /* stack */
+  .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:860px){.stack{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.stack{grid-template-columns:1fr}}
+  .stack .group{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(240,214,140,.38),rgba(255,255,255,0) 45%),var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 36px rgba(60,20,120,.17);backdrop-filter:blur(6px);transition:transform .25s var(--ease),border-color .25s ease}
+  .stack .group:hover{transform:translateY(-3px);border-color:rgba(154,123,36,.6)}
+  .stack h3{margin:0 0 14px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);font-family:"JetBrains Mono",monospace;position:relative}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+  .chip{background:rgba(248,241,255,.72);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:.88rem;font-weight:700;color:var(--ink);transition:transform .2s var(--ease),background .2s ease,border-color .2s ease}
+  .chip:hover{transform:translateY(-2px);background:#fbf7ff;border-color:rgba(124,58,237,.5)}
+
+  /* timeline */
+  .tl{border-inline-start:1px solid rgba(154,123,36,.45);margin-inline-start:8px;padding-inline-start:28px;display:grid;gap:32px}
+  .tl .item{position:relative}
+  .tl .item::before{content:"";position:absolute;inset-inline-start:-36px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--gold2)}
+  .tl .item.now::before{background:var(--gold2);animation:dotPulse 2.2s ease-in-out infinite}
+  .tl h3{margin:0;font-family:"Playfair Display",serif;font-size:1.6rem;font-weight:700;color:var(--ink)}
+  .tl .where{color:var(--gold-deep)}
+  .tl .when{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted)}
+  .tl p{margin:8px 0 0;color:var(--muted);max-width:44rem}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(240,214,140,.38),rgba(255,255,255,0) 45%),var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 16px 36px rgba(60,20,120,.17);backdrop-filter:blur(6px);transition:transform .25s var(--ease),border-color .25s ease}
+  .card:hover{transform:translateY(-3px);border-color:rgba(154,123,36,.6)}
+  .card h3{margin:4px 0 6px;font-family:"Playfair Display",serif;font-size:1.42rem;font-weight:700;line-height:1.28;color:var(--ink);position:relative}
+  .card p{margin:0;color:var(--muted);font-size:.96rem;position:relative}
+  .card .when{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--gold-deep);font-weight:600;position:relative}
+  .cert{display:flex;gap:14px;align-items:flex-start}
+  .cert svg{width:26px;height:26px;color:var(--gold);flex:none;margin-top:4px;position:relative;transition:transform .3s var(--ease)}
+  .cert:hover svg{transform:rotate(-8deg) scale(1.12)}
+
+  .toast{position:fixed;inset-inline:0;bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));display:flex;justify-content:center;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease;z-index:50;padding:0 16px}
+  .toast.show{opacity:1;transform:none}
+  .toast span{background:#2a1547;border:1px solid rgba(230,200,122,.6);color:var(--code-ink);padding:11px 20px;border-radius:999px;font-weight:700;font-size:.92rem;box-shadow:var(--shadow);text-align:center}
+
+  footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem}
+  footer .mono{font-size:.82rem;color:var(--gold-deep)}
+  footer a{font-weight:700;text-decoration:none;padding:6px 2px;display:inline-block}
+
+  /* language toggle + RTL (Arabic) */
+  .repobar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lang-toggle{display:inline-flex;gap:2px;background:rgba(248,241,255,.72);border:1px solid rgba(154,123,36,.55);border-radius:999px;padding:3px;box-shadow:0 8px 20px rgba(60,20,120,.12)}
+  .lang-toggle button{border:0;background:transparent;border-radius:999px;padding:6px 17px;min-height:36px;font-weight:800;font-size:.9rem;color:var(--muted);transition:background .25s ease,color .25s ease,box-shadow .25s ease}
+  .lang-toggle button:hover{color:var(--ink)}
+  .lang-toggle button[aria-pressed="true"]{background:linear-gradient(135deg,#f6e2a0,#e3c15c 55%,#c9a227);color:#2a1547;box-shadow:0 6px 16px rgba(201,162,39,.4)}
+  .lang-toggle .ar-btn{font-family:"IBM Plex Sans Arabic",sans-serif}
+  .wrap{transition:opacity .22s ease}
+  .wrap.switching{opacity:0}
+  h1 .subname{display:block;font-size:.36em;font-weight:700;margin-top:16px;letter-spacing:0;line-height:1.35;color:var(--gold-deep);-webkit-text-fill-color:var(--gold-deep);font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif}
+  .pin h3{direction:ltr;unicode-bidi:isolate}
+  html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif}
+  html[dir="rtl"] h1{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;line-height:1.3}
+  html[dir="rtl"] h1 .subname{font-family:"Playfair Display",serif;letter-spacing:.03em}
+  html[dir="rtl"] .sec-head h2,html[dir="rtl"] .tl h3,html[dir="rtl"] .card h3{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
+  html[dir="rtl"] .kicker{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;text-transform:none;font-size:.95rem;font-weight:700}
+  html[dir="rtl"] .kicker::before{background:linear-gradient(-90deg,var(--gold2),transparent)}
+  html[dir="rtl"] .sec-head .rule{background:linear-gradient(-90deg,rgba(154,123,36,.65),transparent)}
+  html[dir="rtl"] .stack h3{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;text-transform:none;font-size:.98rem}
+  html[dir="rtl"] .pin .badge{letter-spacing:0}
+  html[dir="rtl"] .logo-card p{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;text-transform:none;font-size:.92rem}
+  html[dir="rtl"] .tl .when,html[dir="rtl"] .card .when{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600}
+  html[dir="rtl"] .tag{font-family:"IBM Plex Sans Arabic",sans-serif}
+  html[dir="rtl"] footer .mono{font-family:"IBM Plex Sans Arabic",sans-serif}
+  html[dir="rtl"] #progress{border-radius:3px 0 0 3px;background:linear-gradient(-90deg,var(--violet),var(--gold2),var(--gold-bright))}
+  @media(max-width:560px){.repobar{gap:12px}.lang-toggle button{padding:6px 14px}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="wrap">
+
+  <div class="repobar">
+    <div class="path" dir="ltr">safa-heeba <span class="slash">/</span> <b>portfolio</b></div>
+    <div class="repobar-actions">
+      <span class="branch" dir="ltr"><i></i>main</span>
+      <div class="lang-toggle" role="group" aria-label="Language / اللغة">
+        <button type="button" id="langEn" aria-pressed="true" lang="en">EN</button>
+        <button type="button" id="langAr" class="ar-btn" aria-pressed="false" lang="ar">عربي</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <p class="kicker" data-i18n="kicker">Head of AI · LLMs · Agentic AI · RAG</p>
+      <h1><span id="nameMain">Safa Heeba</span></h1>
+      <p class="role" data-i18n-html="role">Building intelligent systems that <span>reason, retrieve &amp; act</span>.</p>
+      <p class="tagline" data-i18n="tagline">Head of AI at Vixel Consulting, leading a team of AI engineers building Vixtra — an intelligent platform for management consulting, strategic analysis, and decision support.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/safa-heeba-5946563a6" target="_blank" rel="noopener" data-i18n="btnLinkedIn">LinkedIn ↗</a>
+        <a class="btn" href="mailto:safaheeba11@gmail.com" data-i18n="btnEmail">Email me</a>
+      </div>
+      <div class="meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="metaLocation">United Arab Emirates</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Vixel Consulting</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.4a3.2 3.2 0 0 1 0 5.9M18.5 15.3c1.6.7 2.6 2.2 3 4.7"/></svg><span data-i18n="metaTeam">Leading a team of AI engineers</span></span>
+      </div>
+    </div>
+
+    <div class="logo-card" aria-hidden="true">
+      <svg viewBox="0 0 240 240" role="img" aria-label="SH monogram with neural network nodes">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d4af37"/><stop offset="1" stop-color="#96690f"/>
+          </linearGradient>
+        </defs>
+        <circle cx="120" cy="120" r="104" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+        <circle class="ring-dash" cx="120" cy="120" r="94" fill="none" stroke="#8b5cf6" stroke-width="1.4" stroke-dasharray="3 7" opacity=".8"/>
+        <g stroke="#8b5cf6" stroke-width="1.6" opacity=".5">
+          <line x1="62" y1="66" x2="120" y2="42"/><line x1="120" y1="42" x2="180" y2="70"/>
+          <line x1="62" y1="66" x2="48" y2="128"/><line x1="180" y1="70" x2="194" y2="132"/>
+          <line x1="48" y1="128" x2="78" y2="186"/><line x1="194" y1="132" x2="164" y2="188"/>
+          <line x1="78" y1="186" x2="120" y2="200"/><line x1="164" y1="188" x2="120" y2="200"/>
+        </g>
+        <g class="nodes" fill="#c9a227">
+          <circle cx="62" cy="66" r="6"/><circle cx="180" cy="70" r="6"/><circle cx="48" cy="128" r="5"/>
+          <circle cx="194" cy="132" r="5"/><circle cx="78" cy="186" r="5"/><circle cx="164" cy="188" r="5"/>
+        </g>
+        <circle cx="120" cy="42" r="7" fill="url(#lg)"/><circle cx="120" cy="200" r="7" fill="url(#lg)"/>
+        <text x="120" y="140" text-anchor="middle" font-family="Playfair Display, serif" font-size="78" font-weight="700" fill="url(#lg)" letter-spacing="2">SH</text>
+      </svg>
+      <p data-i18n-html="logoCaption"><b>S</b>afa <b>H</b>eeba</p>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="sec-head"><span class="mono">01</span><h2 data-i18n="secAbout">About</h2><span class="rule"></span></div>
+    <p class="lead" data-i18n-html="about1">I combine <b>strategic AI leadership</b> with hands-on architecture and engineering. My work spans <b>agentic AI and multi-agent systems</b>, LLM applications, retrieval-augmented generation, and rigorous AI evaluation — turning research into production systems that support real decisions.</p>
+    <p class="lead" data-i18n="about2">Research interests: advanced agents, A2A protocols, fine-tuning, AI governance &amp; security, and hallucination reduction.</p>
+  </section>
+
+  <section id="work">
+    <div class="sec-head"><span class="mono">02</span><h2 data-i18n="secWork">Featured work</h2><span class="rule"></span></div>
+    <div class="pins">
+      <article class="pin">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+          <h3>vixtra-ai-ecosystem</h3><span class="badge" data-i18n="badgeFlagship">Flagship</span>
+        </div>
+        <p data-i18n="pin1desc">Leading the AI ecosystem of Vixtra, an intelligent platform for management consulting, strategic analysis, and decision support — from architecture and agent design to evaluation and delivery.</p>
+        <div class="tags"><span class="tag"><i></i>Python</span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">LLMs</span><span class="tag">FastAPI</span></div>
+      </article>
+
+      <article class="pin">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.3 7.3 10.6 15.7M15.7 7.3 13.4 15.7M8.6 6h6.8"/></svg>
+          <h3>multi-agent-systems</h3>
+        </div>
+        <p data-i18n="pin2desc">Designing agentic workflows where specialised agents plan, delegate, use tools, and verify each other — with A2A-style coordination and human oversight where it matters.</p>
+        <div class="tags"><span class="tag"><i></i><span data-i18n="tagAgentic">Agentic AI</span></span><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag" data-i18n="tagPrompt">Prompt Engineering</span></div>
+      </article>
+
+      <article class="pin">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="11" cy="5.5" rx="7.5" ry="2.8"/><path d="M3.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13M3.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></svg>
+          <h3>rag-semantic-search</h3>
+        </div>
+        <p data-i18n="pin3desc">Retrieval-augmented generation over enterprise knowledge: embeddings, semantic search, and grounded answers with citations instead of hallucinations.</p>
+        <div class="tags"><span class="tag"><i></i>RAG</span><span class="tag">LangChain</span><span class="tag" data-i18n="tagEmbeddings">Embeddings</span><span class="tag">PostgreSQL</span></div>
+      </article>
+
+      <article class="pin">
+        <div class="top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+          <h3>ai-evaluation-bi</h3>
+        </div>
+        <p data-i18n="pin4desc">AI evaluation, testing, and quality gates for LLM systems — plus business-intelligence reporting and interactive dashboards with FineReport and SQL.</p>
+        <div class="tags"><span class="tag"><i></i><span data-i18n="tagEval">AI Evaluation</span></span><span class="tag">FineReport</span><span class="tag">SQL</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="sec-head"><span class="mono">03</span><h2 data-i18n="secStack">Tech stack</h2><span class="rule"></span></div>
+    <div class="stack">
+      <div class="group"><h3 data-i18n="grpAI">AI / ML</h3><div class="chips">
+        <span class="chip">LLMs</span><span class="chip" data-i18n="chipGenAI">Generative AI</span><span class="chip" data-i18n="chipAgentic">Agentic AI</span>
+        <span class="chip" data-i18n="chipMulti">Multi-Agent Systems</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">OpenAI API</span>
+        <span class="chip">RAG</span><span class="chip" data-i18n="chipEmbeddings">Embeddings</span><span class="chip" data-i18n="chipPrompt">Prompt Engineering</span><span class="chip" data-i18n="chipEval">AI Evaluation</span>
+      </div></div>
+      <div class="group"><h3 data-i18n="grpEng">Engineering</h3><div class="chips">
+        <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span>
+        <span class="chip">Pydantic</span><span class="chip">JSON Schema</span><span class="chip">PostgreSQL</span>
+        <span class="chip">SSE</span><span class="chip" data-i18n="chipAsync">Async Programming</span><span class="chip">Docker</span>
+        <span class="chip">Git / GitHub</span><span class="chip" data-i18n="chipTesting">Software Testing</span>
+      </div></div>
+      <div class="group"><h3 data-i18n="grpData">Data &amp; Leadership</h3><div class="chips">
+        <span class="chip">FineReport</span><span class="chip">SQL</span><span class="chip" data-i18n="chipViz">Data Visualisation</span>
+        <span class="chip" data-i18n="chipDash">Interactive Dashboards</span><span class="chip" data-i18n="chipArch">System Architecture</span>
+        <span class="chip" data-i18n="chipTechLead">Technical Leadership</span><span class="chip" data-i18n="chipEngMgmt">Engineering Management</span><span class="chip" data-i18n="chipRD">R&amp;D</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="mono">04</span><h2 data-i18n="secExp">Experience</h2><span class="rule"></span></div>
+    <div class="tl">
+      <div class="item now">
+        <h3 data-i18n-html="exp1title">Head of AI <span class="where">· Vixel Consulting</span></h3>
+        <span class="when" data-i18n="exp1when">Sep 2026 — Present · UAE</span>
+        <p data-i18n="exp1desc">Technical, managerial, and research leadership for AI solutions and products. Leading a team of AI engineers and owning the AI roadmap for Vixtra, the intelligent consulting and decision-support platform.</p>
+      </div>
+      <div class="item">
+        <h3 data-i18n-html="exp2title">Software Engineer <span class="where">· Vixel Consulting</span></h3>
+        <span class="when" data-i18n="exp2when">Dec 2025 — Present · UAE</span>
+        <p data-i18n="exp2desc">Hands-on architecture, development, and testing of AI-powered systems — APIs, agent workflows, and data-driven reporting.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head"><span class="mono">05</span><h2 data-i18n="secEdu">Education &amp; certifications</h2><span class="rule"></span></div>
+    <div class="grid2">
+      <div class="card">
+        <span class="when" data-i18n="edu1when">Sep 2020 — Sep 2025</span>
+        <h3 data-i18n="edu1title">B.Eng. Computer &amp; Automation Engineering</h3>
+        <p data-i18n="edu1desc">Damascus University · Grade 79.95%</p>
+      </div>
+      <div class="card cert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg>
+        <div><span class="when" data-i18n="cert1when">Nov 2025</span>
+        <h3 data-i18n="cert1title">AI Agents &amp; Agentic AI with Python &amp; Generative AI</h3>
+        <p data-i18n="cert1desc">Vanderbilt University · via Coursera</p></div>
+      </div>
+      <div class="card cert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg>
+        <div><span class="when" data-i18n="cert2when">Apr 2026</span>
+        <h3 data-i18n="cert2title">FineReport Certified Professional (FCP)</h3>
+        <p>FanRuan Software</p></div>
+      </div>
+      <div class="card cert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg>
+        <div><span class="when" data-i18n="cert3when">Apr 2026</span>
+        <h3 data-i18n="cert3title">FanRuan FineReport Associate (FCA)</h3>
+        <p>FanRuan Software</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><span class="mono">06</span><h2 data-i18n="secContact">Contact</h2><span class="rule"></span></div>
+    <div class="cta">
+      <a class="btn primary" href="mailto:safaheeba11@gmail.com" dir="ltr">safaheeba11@gmail.com</a>
+      <a class="btn" href="tel:+971589489415" dir="ltr">+971 58 948 9415</a>
+      <a class="btn" href="https://www.linkedin.com/in/safa-heeba-5946563a6" target="_blank" rel="noopener" data-i18n="btnLinkedIn">LinkedIn ↗</a>
+      <button class="btn" id="copyEmail" type="button" data-i18n="btnCopy">Copy email</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> <span data-i18n="footerName">Safa Heeba</span></span>
+    <span class="mono" data-i18n="footerMono">head-of-ai · llms · agentic-ai · rag</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span></div>
+
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- bilingual EN (default) / AR ---------- */
+  var I18N = {
+    en: {
+      _title: 'Safa Heeba — Head of AI | Portfolio',
+      _desc: 'Safa Heeba — Head of AI. LLMs, Agentic AI, multi-agent systems and RAG.',
+      _nameMain: 'Safa Heeba',
+      kicker: 'Head of AI · LLMs · Agentic AI · RAG',
+      role: 'Building intelligent systems that <span>reason, retrieve &amp; act</span>.',
+      tagline: 'Head of AI at Vixel Consulting, leading a team of AI engineers building Vixtra — an intelligent platform for management consulting, strategic analysis, and decision support.',
+      btnLinkedIn: 'LinkedIn ↗', btnEmail: 'Email me',
+      metaLocation: 'United Arab Emirates', metaTeam: 'Leading a team of AI engineers',
+      logoCaption: '<b>S</b>afa <b>H</b>eeba',
+      secAbout: 'About',
+      about1: 'I combine <b>strategic AI leadership</b> with hands-on architecture and engineering. My work spans <b>agentic AI and multi-agent systems</b>, LLM applications, retrieval-augmented generation, and rigorous AI evaluation — turning research into production systems that support real decisions.',
+      about2: 'Research interests: advanced agents, A2A protocols, fine-tuning, AI governance & security, and hallucination reduction.',
+      secWork: 'Featured work', badgeFlagship: 'Flagship',
+      pin1desc: 'Leading the AI ecosystem of Vixtra, an intelligent platform for management consulting, strategic analysis, and decision support — from architecture and agent design to evaluation and delivery.',
+      pin2desc: 'Designing agentic workflows where specialised agents plan, delegate, use tools, and verify each other — with A2A-style coordination and human oversight where it matters.',
+      pin3desc: 'Retrieval-augmented generation over enterprise knowledge: embeddings, semantic search, and grounded answers with citations instead of hallucinations.',
+      pin4desc: 'AI evaluation, testing, and quality gates for LLM systems — plus business-intelligence reporting and interactive dashboards with FineReport and SQL.',
+      tagAgentic: 'Agentic AI', tagPrompt: 'Prompt Engineering', tagEmbeddings: 'Embeddings', tagEval: 'AI Evaluation',
+      secStack: 'Tech stack', grpAI: 'AI / ML', grpEng: 'Engineering', grpData: 'Data & Leadership',
+      chipGenAI: 'Generative AI', chipAgentic: 'Agentic AI', chipMulti: 'Multi-Agent Systems',
+      chipEmbeddings: 'Embeddings', chipPrompt: 'Prompt Engineering', chipEval: 'AI Evaluation',
+      chipAsync: 'Async Programming', chipTesting: 'Software Testing', chipViz: 'Data Visualisation',
+      chipDash: 'Interactive Dashboards', chipArch: 'System Architecture', chipTechLead: 'Technical Leadership',
+      chipEngMgmt: 'Engineering Management', chipRD: 'R&D',
+      secExp: 'Experience',
+      exp1title: 'Head of AI <span class="where">· Vixel Consulting</span>',
+      exp1when: 'Sep 2026 — Present · UAE',
+      exp1desc: 'Technical, managerial, and research leadership for AI solutions and products. Leading a team of AI engineers and owning the AI roadmap for Vixtra, the intelligent consulting and decision-support platform.',
+      exp2title: 'Software Engineer <span class="where">· Vixel Consulting</span>',
+      exp2when: 'Dec 2025 — Present · UAE',
+      exp2desc: 'Hands-on architecture, development, and testing of AI-powered systems — APIs, agent workflows, and data-driven reporting.',
+      secEdu: 'Education & certifications',
+      edu1when: 'Sep 2020 — Sep 2025', edu1title: 'B.Eng. Computer & Automation Engineering',
+      edu1desc: 'Damascus University · Grade 79.95%',
+      cert1when: 'Nov 2025', cert1title: 'AI Agents & Agentic AI with Python & Generative AI',
+      cert1desc: 'Vanderbilt University · via Coursera',
+      cert2when: 'Apr 2026', cert2title: 'FineReport Certified Professional (FCP)',
+      cert3when: 'Apr 2026', cert3title: 'FanRuan FineReport Associate (FCA)',
+      secContact: 'Contact', btnCopy: 'Copy email',
+      footerName: 'Safa Heeba', footerMono: 'head-of-ai · llms · agentic-ai · rag',
+      copied: 'Email copied: safaheeba11@gmail.com'
+    },
+    ar: {
+      _title: 'م. صفا حيبا — رئيسة الذكاء الاصطناعي | بورتفوليو',
+      _desc: 'م. صفا حيبا — رئيسة الذكاء الاصطناعي. النماذج اللغوية الكبيرة والذكاء الاصطناعي الوكيلي وأنظمة الوكلاء المتعددين وRAG.',
+      _nameMain: 'م. صفا حيبا',
+      kicker: 'رئيسة الذكاء الاصطناعي · LLMs · Agentic AI · RAG',
+      role: 'أبني أنظمة ذكية <span>تُفكّر وتسترجع وتتصرّف</span>.',
+      tagline: 'رئيسة الذكاء الاصطناعي في Vixel Consulting، أقود فريقًا من مهندسي الذكاء الاصطناعي لبناء Vixtra — منصّة ذكية للاستشارات الإدارية والتحليل الاستراتيجي ودعم اتخاذ القرار.',
+      btnLinkedIn: 'لينكدإن ↖', btnEmail: 'راسليني',
+      metaLocation: 'الإمارات العربية المتحدة', metaTeam: 'أقود فريقًا من مهندسي الذكاء الاصطناعي',
+      logoCaption: '<b>م. صفا حيبا</b>',
+      secAbout: 'نبذة عني',
+      about1: 'أجمع بين <b>القيادة الاستراتيجية للذكاء الاصطناعي</b> والتصميم المعماري والهندسة العملية. يمتد عملي ليشمل <b>الذكاء الاصطناعي الوكيلي وأنظمة الوكلاء المتعددين</b>، وتطبيقات النماذج اللغوية الكبيرة (LLMs)، والتوليد المعزّز بالاسترجاع (RAG)، وتقييم الذكاء الاصطناعي بصرامة — لتحويل البحث إلى أنظمة إنتاجية تدعم قرارات حقيقية.',
+      about2: 'اهتماماتي البحثية: الوكلاء المتقدمون، بروتوكولات A2A، الضبط الدقيق (Fine-tuning)، حوكمة وأمن الذكاء الاصطناعي، والحدّ من الهلوسة.',
+      secWork: 'أعمال مميزة', badgeFlagship: 'المشروع الرئيسي',
+      pin1desc: 'قيادة منظومة الذكاء الاصطناعي في Vixtra، منصّة ذكية للاستشارات الإدارية والتحليل الاستراتيجي ودعم اتخاذ القرار — من التصميم المعماري وتصميم الوكلاء إلى التقييم والتسليم.',
+      pin2desc: 'تصميم سير عمل وكيلي يخطّط فيه وكلاء متخصصون ويفوّضون ويستخدمون الأدوات ويتحققون من بعضهم — بتنسيق على نمط A2A وإشراف بشري حيثما يلزم.',
+      pin3desc: 'توليد معزّز بالاسترجاع (RAG) فوق معرفة المؤسسة: تضمينات (Embeddings) وبحث دلالي وإجابات مؤسّسة على المصادر مع الاستشهادات بدلًا من الهلوسة.',
+      pin4desc: 'تقييم الذكاء الاصطناعي واختباره وبوابات الجودة لأنظمة النماذج اللغوية — إضافة إلى تقارير ذكاء الأعمال ولوحات المعلومات التفاعلية باستخدام FineReport وSQL.',
+      tagAgentic: 'الذكاء الوكيلي', tagPrompt: 'هندسة الأوامر', tagEmbeddings: 'التضمينات', tagEval: 'تقييم الذكاء الاصطناعي',
+      secStack: 'التقنيات والأدوات', grpAI: 'الذكاء الاصطناعي / تعلّم الآلة', grpEng: 'الهندسة', grpData: 'البيانات والقيادة',
+      chipGenAI: 'الذكاء الاصطناعي التوليدي', chipAgentic: 'الذكاء الاصطناعي الوكيلي', chipMulti: 'أنظمة الوكلاء المتعددين',
+      chipEmbeddings: 'التضمينات', chipPrompt: 'هندسة الأوامر', chipEval: 'تقييم الذكاء الاصطناعي',
+      chipAsync: 'البرمجة غير المتزامنة', chipTesting: 'اختبار البرمجيات', chipViz: 'تصوير البيانات',
+      chipDash: 'لوحات معلومات تفاعلية', chipArch: 'معمارية الأنظمة', chipTechLead: 'القيادة التقنية',
+      chipEngMgmt: 'إدارة الهندسة', chipRD: 'البحث والتطوير',
+      secExp: 'الخبرة',
+      exp1title: 'رئيسة الذكاء الاصطناعي <span class="where">· Vixel Consulting</span>',
+      exp1when: 'سبتمبر 2026 — حتى الآن · الإمارات',
+      exp1desc: 'قيادة تقنية وإدارية وبحثية لحلول ومنتجات الذكاء الاصطناعي. أقود فريقًا من مهندسي الذكاء الاصطناعي وأمتلك خارطة طريق الذكاء الاصطناعي لمنصّة Vixtra، منصّة الاستشارات الذكية ودعم اتخاذ القرار.',
+      exp2title: 'مهندسة برمجيات <span class="where">· Vixel Consulting</span>',
+      exp2when: 'ديسمبر 2025 — حتى الآن · الإمارات',
+      exp2desc: 'تصميم معماري وتطوير واختبار عملي لأنظمة مدعومة بالذكاء الاصطناعي — واجهات برمجية (APIs) وسير عمل الوكلاء وتقارير مبنية على البيانات.',
+      secEdu: 'التعليم والشهادات',
+      edu1when: 'سبتمبر 2020 — سبتمبر 2025', edu1title: 'بكالوريوس هندسة الحاسوب والأتمتة',
+      edu1desc: 'جامعة دمشق · المعدل 79.95%',
+      cert1when: 'نوفمبر 2025', cert1title: 'وكلاء الذكاء الاصطناعي والذكاء الوكيلي باستخدام Python والذكاء الاصطناعي التوليدي',
+      cert1desc: 'جامعة فاندربيلت · عبر Coursera',
+      cert2when: 'أبريل 2026', cert2title: 'محترفة FineReport المعتمدة (FCP)',
+      cert3when: 'أبريل 2026', cert3title: 'مشاركة FineReport المعتمدة (FCA)',
+      secContact: 'تواصل معي', btnCopy: 'نسخ البريد الإلكتروني',
+      footerName: 'م. صفا حيبا',
+      footerMono: 'رئيسة الذكاء الاصطناعي · LLMs · Agentic AI · RAG',
+      copied: 'تم نسخ البريد الإلكتروني: safaheeba11@gmail.com'
+    }
+  };
+
+  var currentLang = 'en';
+  var btnEn = document.getElementById('langEn');
+  var btnAr = document.getElementById('langAr');
+  var wrap = document.querySelector('.wrap');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function applyLang(lang){
+    currentLang = lang;
+    var dict = I18N[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    document.title = dict._title;
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', dict._desc);
+    document.getElementById('nameMain').textContent = dict._nameMain;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n')];
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n-html')];
+      if (v != null) el.innerHTML = v;
+    });
+    btnEn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    btnAr.setAttribute('aria-pressed', lang === 'ar' ? 'true' : 'false');
+  }
+
+  function switchLang(lang){
+    if (lang === currentLang) return;
+    if (reduced) { applyLang(lang); return; }
+    wrap.classList.add('switching');
+    setTimeout(function(){
+      applyLang(lang);
+      wrap.classList.remove('switching');
+    }, 200);
+  }
+  btnEn.addEventListener('click', function(){ switchLang('en'); });
+  btnAr.addEventListener('click', function(){ switchLang('ar'); });
+
+  var toast = document.getElementById('toast');
+  var toastText = document.getElementById('toastText');
+  var timer = null;
+  function showToast(msg){
+    toastText.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+  }
+
+  function copyText(text, msg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ showToast(msg); }, function(){ showToast(text); });
+    } else {
+      showToast(text);
+    }
+  }
+
+  document.getElementById('copyEmail').addEventListener('click', function(){
+    copyText('safaheeba11@gmail.com', I18N[currentLang].copied);
+  });
+})();
+</script>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress bar */
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  if (reduced) return;
+
+  /* reveal on scroll, staggered */
+  var targets = document.querySelectorAll('.sec-head, .lead, .pin, .stack .group, .tl .item, .card, #contact .cta');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        io.unobserve(el);
+        el.classList.add('in');
+        var delay = parseFloat(el.style.transitionDelay) || 0;
+        setTimeout(function(){
+          el.classList.remove('reveal','in');
+          el.style.transitionDelay = '';
+        }, 850 + delay * 1000);
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+    targets.forEach(function(el, i){
+      el.classList.add('reveal');
+      el.style.transitionDelay = ((i % 4) * 0.07) + 's';
+      io.observe(el);
+    });
+  }
+
+  /* golden spotlight follows the cursor on cards */
+  document.querySelectorAll('.pin, .card, .stack .group').forEach(function(el){
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+
+  /* gentle 3D tilt on the logo card (fine pointers only) */
+  var logo = document.querySelector('.logo-card');
+  if (logo && window.matchMedia('(pointer: fine)').matches) {
+    logo.addEventListener('pointermove', function(e){
+      var r = logo.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      logo.style.transform = 'perspective(900px) rotateY(' + (x * 7) + 'deg) rotateX(' + (-y * 7) + 'deg)';
+    });
+    logo.addEventListener('pointerleave', function(){ logo.style.transform = ''; });
+  }
+})();
+</script>
+</body>
+</html>
